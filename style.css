@@ -1,0 +1,196 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    font-family: 'Arial', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    max-width: 900px;
+    width: 90%;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 2.5em;
+}
+
+.game-area {
+    position: relative;
+    margin-bottom: 30px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    background: linear-gradient(to bottom, #87CEEB, #E0F6FF);
+}
+
+.multiplier-display {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 3em;
+    font-weight: bold;
+    color: #FFD700;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    background: rgba(0,0,0,0.3);
+    padding: 10px 20px;
+    border-radius: 10px;
+}
+
+.status {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.betting-area {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+}
+
+.balance {
+    background: #e8f5e9;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.balance h3 {
+    color: #2e7d32;
+    font-size: 1.3em;
+}
+
+.bet-controls {
+    background: #fff3e0;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.bet-controls label {
+    font-weight: bold;
+    color: #e65100;
+}
+
+.bet-controls input {
+    padding: 10px;
+    border: 2px solid #ffb74d;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.bet-controls button {
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 1em;
+}
+
+#startBtn {
+    background: #4CAF50;
+    color: white;
+}
+
+#startBtn:hover:not(:disabled) {
+    background: #45a049;
+    transform: scale(1.05);
+}
+
+#startBtn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+#cashoutBtn {
+    background: #FFD700;
+    color: #333;
+}
+
+#cashoutBtn:hover:not(:disabled) {
+    background: #FFC700;
+    transform: scale(1.05);
+}
+
+#cashoutBtn:disabled {
+    background: #ccc;
+    color: #666;
+    cursor: not-allowed;
+}
+
+.history {
+    background: #f3e5f5;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.history h3 {
+    color: #6a1b9a;
+    margin-bottom: 10px;
+}
+
+.history-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.history-item {
+    padding: 8px;
+    margin: 5px 0;
+    background: white;
+    border-radius: 5px;
+    font-size: 0.9em;
+    border-left: 4px solid #6a1b9a;
+}
+
+.history-item.win {
+    border-left-color: #4CAF50;
+    background: #f1f8e9;
+}
+
+.history-item.loss {
+    border-left-color: #f44336;
+    background: #ffebee;
+}
+
+@media (max-width: 768px) {
+    .betting-area {
+        grid-template-columns: 1fr;
+    }
+
+    .multiplier-display {
+        font-size: 2em;
+    }
+
+    h1 {
+        font-size: 1.8em;
+    }
+}
